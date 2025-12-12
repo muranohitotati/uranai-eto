@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>易学・干支占い - 運命の羅針盤</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Shippori Mincho', serif;
+            background-color: #2c2c2c;
+            color: #f3f4f6;
+            min-height: 100vh;
+            background-image: radial-gradient(#3a3a3a 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .container-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #1a1a1a;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid #333;
+            border-right: 1px solid #333;
+        }
+
+        /* 和風の装飾 */
+        .jp-border-bottom {
+            border-bottom: 2px solid #b8860b;
+            padding-bottom: 0.5rem;
+        }
+
+        /* 易の卦（Hexagram）のスタイル */
+        .hexagram-symbol {
+            font-size: 6rem;
+            line-height: 1;
+            color: #d4af37; /* Gold */
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-gold {
+            background: linear-gradient(to bottom, #d4af37, #aa8c2c);
+            color: #1a1a1a;
+            font-weight: bold;
+            padding: 1rem 3rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 15px rgba(170, 140, 44, 0.4);
+            transition: all 0.3s;
+            border: 1px solid #fceeb5;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(170, 140, 44, 0.6);
+            filter: brightness(1.1);
+        }
+
+        .btn-cta {
+            background: linear-gradient(to right, #06c755, #05a545); /* LINE Green */
+            color: white;
+            font-weight: bold;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            width: 100%;
+            display: block;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(6, 199, 85, 0.3);
+            transition: all 0.3s;
+        }
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        /* フォーム要素 */
+        select, input[type="text"], input[type="number"] {
+            background-color: #333;
+            border: 1px solid #555;
+            color: white;
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            width: 100%;
+        }
+        
+        /* ラジオボタンのカスタム */
+        .radio-group input[type="radio"] {
+            display: none;
+        }
+        .radio-group label {
+            display: inline-block;
+            background-color: #333;
+            color: #aaa;
+            padding: 0.75rem 1.5rem;
+            border: 1px solid #555;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .radio-group label:first-of-type {
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+        .radio-group label:last-of-type {
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+        .radio-group input[type="radio"]:checked + label {
+            background-color: #b8860b;
+            color: #1a1a1a;
+            font-weight: bold;
+            border-color: #b8860b;
+        }
+
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="container-box relative">
+        
+        <!-- スタート画面 -->
+        <div id="screen-start" class="p-8 flex flex-col items-center justify-center flex-grow fade-in">
+            <div class="text-center mb-8">
+                <p class="text-[#d4af37] text-sm tracking-widest mb-2">古代中国の叡智と干支が導く</p>
+                <h1 class="text-4xl font-bold mb-4">易学・干支占い</h1>
+                <div class="w-16 h-1 bg-[#d4af37] mx-auto"></div>
+            </div>
+
+            <div class="w-full space-y-6">
+                <!-- 生年月日 -->
+                <div>
+                    <label class="block text-gray-400 mb-2 text-sm">生年月日（西暦）</label>
+                    <div class="flex space-x-2">
+                        <!-- 年 -->
+                        <input type="number" id="birth-year" placeholder="年 (例: 1990)" class="text-center text-lg w-1/3" min="1900" max="2030">
+                        <!-- 月 -->
+                        <input type="number" id="birth-month" placeholder="月 (1-12)" class="text-center text-lg w-1/3" min="1" max="12">
+                        <!-- 日 -->
+                        <input type="number" id="birth-day" placeholder="日 (1-31)" class="text-center text-lg w-1/3" min="1" max="31">
+                    </div>
+                </div>
+
+                <!-- 性別 -->
+                <div>
+                    <label class="block text-gray-400 mb-2 text-sm text-center">性別</label>
+                    <div class="flex justify-center radio-group">
+                        <input type="radio" id="gender-male" name="gender" value="male" checked>
+                        <label for="gender-male">男性</label>
+                        <input type="radio" id="gender-female" name="gender" value="female">
+                        <label for="gender-female">女性</label>
+                    </div>
+                </div>
+
+                <!-- 占いたい項目 -->
+                <div>
+                    <label class="block text-gray-400 mb-2 text-sm">占いたい運勢</label>
+                    <select id="fortune-category" class="text-center text-lg cursor-pointer">
+                        <option value="money">金運</option>
+                        <option value="work">仕事運</option>
+                        <option value="health">健康運</option>
+                        <option value="love">恋愛運</option>
+                        <option value="future">将来</option>
+                    </select>
+                </div>
+
+                <div class="pt-6 text-center">
+                    <button onclick="startDivination()" class="btn-gold text-lg">
+                        運命を占う
+                    </button>
+                </div>
+            </div>
+
+            <!-- スタート画面フッターCTA -->
+            <div class="mt-12 w-full pt-6 border-t border-gray-800">
+                <p class="text-center text-gray-500 text-xs mb-2">より深い自己分析はこちら</p>
+                <a href="https://lin.ee/bTUAxpk" target="_blank" class="btn-cta">
+                    無料ツールはこちら
+                </a>
+            </div>
+        </div>
+
+        <!-- ローディング画面 -->
+        <div id="screen-loading" class="hidden p-8 flex-col items-center justify-center flex-grow text-center">
+            <div class="hexagram-symbol animate-pulse mb-6">☯</div>
+            <h2 class="text-2xl font-bold text-[#d4af37] mb-2">筮竹（ぜいちく）を振っています...</h2>
+            <p class="text-gray-400">天の啓示を受け取っています。<br>心を静めてお待ちください。</p>
+        </div>
+
+        <!-- 結果画面 -->
+        <div id="screen-result" class="hidden p-8 flex-col flex-grow">
+            <div class="text-center mb-6">
+                <p class="text-gray-400 text-xs tracking-widest">あなたの運勢</p>
+                <h2 class="text-2xl font-bold mt-1"><span id="result-eto" class="text-[#d4af37]"></span>年の<span id="result-gender"></span>へ</h2>
+            </div>
+
+            <div class="bg-[#252525] p-6 rounded-lg border border-[#d4af37] text-center mb-8 fade-in shadow-lg">
+                <p class="text-sm text-gray-400 mb-2">出た卦（け）</p>
+                <div id="result-hexagram-symbol" class="hexagram-symbol mb-2"></div>
+                <h3 id="result-hexagram-name" class="text-3xl font-bold text-white mb-2"></h3>
+                <p id="result-hexagram-meaning" class="text-sm text-[#d4af37] italic"></p>
+            </div>
+
+            <div class="space-y-6 fade-in" style="animation-delay: 0.3s;">
+                <div class="text-center">
+                    <h4 id="result-category-title" class="text-xl font-bold jp-border-bottom inline-block mb-4"></h4>
+                    <p id="result-text" class="text-gray-200 leading-relaxed text-justify"></p>
+                </div>
+
+                <div class="bg-[#111] p-4 rounded-lg">
+                    <h5 class="text-[#d4af37] text-sm font-bold mb-2 text-center">◆ 易の助言 ◆</h5>
+                    <p id="result-advice" class="text-sm text-gray-400 text-center"></p>
+                </div>
+            </div>
+
+            <div class="mt-auto pt-10">
+                <!-- 結果画面フッターCTA -->
+                <a href="https://lin.ee/bTUAxpk" target="_blank" class="btn-cta mb-4">
+                    無料ツールはこちら
+                </a>
+                <button onclick="location.reload()" class="w-full py-3 text-gray-500 hover:text-white transition text-sm">
+                    もう一度占う
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 易（64卦）データの一部（主要な卦） ---
+        const HEXAGRAMS = [
+            { id: 1, symbol: "䷀", name: "乾為天 (けんいてん)", meaning: "大いなる創造、強き力、天のごとく", luck: "大吉", keywords: ["前進", "リーダーシップ", "自信"] },
+            { id: 2, symbol: "䷁", name: "坤為地 (こんいち)", meaning: "母なる大地、受容、包容力", luck: "吉", keywords: ["忍耐", "サポート", "育成"] },
+            { id: 3, symbol: "䷂", name: "水雷屯 (すいらいちゅん)", meaning: "産みの苦しみ、困難の始まり", luck: "凶", keywords: ["忍耐", "準備", "待機"] },
+            { id: 11, symbol: "䷊", name: "地天泰 (ちてんたい)", meaning: "安泰、平和、調和", luck: "大吉", keywords: ["繁栄", "協力", "順調"] },
+            { id: 12, symbol: "䷋", name: "天地否 (てんちひ)", meaning: "閉塞、不和、停滞", luck: "凶", keywords: ["警戒", "撤退", "静観"] },
+            { id: 14, symbol: "䷍", name: "火天大有 (かてんたいゆう)", meaning: "大いなる所有、太陽のごとき輝き", luck: "大吉", keywords: ["成功", "富", "カリスマ"] },
+            { id: 29, symbol: "䷜", name: "坎為水 (かんいすい)", meaning: "苦難の連続、落とし穴", luck: "大凶", keywords: ["苦労", "不安", "誠実"] },
+            { id: 30, symbol: "䷝", name: "離為火 (りいか)", meaning: "知性、情熱、付着", luck: "吉", keywords: ["華やか", "知恵", "依存"] },
+            { id: 58, symbol: "䷹", name: "兌為沢 (だいたく)", meaning: "喜び、愛嬌、口論", luck: "吉", keywords: ["社交", "楽しみ", "言葉"] },
+            { id: 64, symbol: "䷿", name: "火水未済 (かすいびせい)", meaning: "未完成、未来への希望", luck: "小吉", keywords: ["可能性", "再出発", "慎重"] }
+        ];
+
+        // 十二支データ
+        const ZODIAC_SIGNS = [
+            "申 (さる)", "酉 (とり)", "戌 (いぬ)", "亥 (いのしし)", "子 (ねずみ)", 
+            "丑 (うし)", "寅 (とら)", "卯 (うさぎ)", "辰 (たつ)", "巳 (へび)", "午 (うま)", "未 (ひつじ)"
+        ];
+
+        // カテゴリ名マップ
+        const CATEGORY_NAMES = {
+            money: "金運について",
+            work: "仕事運について",
+            health: "健康運について",
+            love: "恋愛運について",
+            future: "将来の運勢"
+        };
+
+        // --- localStorage制御 (全て削除) ---
+        // 生年月日の自動保存機能は削除されました。
+
+
+        // --- 占いロジック ---
+
+        // 干支は年ベースで計算（簡易版。旧正月前後は考慮しない）
+        function calculateZodiac(year) {
+            // ZODIAC_SIGNSの順番は申から始まっているので、1900年が子(インデックス4)になるよう調整
+            const startYear = 1900; // 1900年 (子) を基準
+            const offset = (year - startYear) % 12;
+            const index = (offset + 4) % 12;
+            return ZODIAC_SIGNS[index];
+        }
+
+        function getRandomHexagram() {
+            // 定義済みリストからランダムに選出
+            const index = Math.floor(Math.random() * HEXAGRAMS.length);
+            return HEXAGRAMS[index];
+        }
+
+        function generateAdvice(hexagram, category, gender) {
+            let text = "";
+            let advice = "";
+
+            // 性別による口調や視点の微調整
+            const genderTone = gender === "male" ? "能動的に動くこと" : "受容し、流れを掴むこと";
+            const pronoun = gender === "male" ? "力強さ" : "しなやかさ";
+
+            // 卦の運勢（吉凶）に基づくテキスト生成
+            switch (category) {
+                case "money":
+                    if (hexagram.luck.includes("吉")) {
+                        text = `「${hexagram.name}」の卦が出ています。これは${hexagram.keywords[0]}を意味し、金運は上昇傾向にあります。これまでの努力が実を結び、思いがけない収入や利益が期待できるでしょう。${pronoun}を発揮し、チャンスを掴み取ってください。`;
+                        advice = "投資や新しい試みに適した時期です。財布を新調するのも吉。";
+                    } else {
+                        text = `「${hexagram.name}」の兆しがあります。今は金運が停滞気味かもしれません。${hexagram.keywords[0]}の時期と考え、無駄遣いを避け、足元を固めることが重要です。焦って大きな動きに出るよりも、守りを固めるときです。`;
+                        advice = "契約ごとは慎重に。少額でも貯蓄を始めることで運気が好転します。";
+                    }
+                    break;
+                case "work":
+                    if (hexagram.luck.includes("吉")) {
+                        text = `仕事運は絶好調です。「${hexagram.meaning}」という象意があり、あなたの能力が高く評価される予兆です。リーダーシップを発揮し、周囲と協力することで、大きなプロジェクトを成功に導けるでしょう。`;
+                        advice = "新しいスキルの習得や、昇進の打診には積極的に応じましょう。";
+                    } else {
+                        text = `仕事面では少し忍耐が必要な時期です。「${hexagram.name}」は${hexagram.meaning}を示唆しています。今は成果が見えにくくても、地下で根を張る時期と捉えてください。腐らずに誠実に取り組む姿勢が、後の大成に繋がります。`;
+                        advice = "報告・連絡・相談を密にし、ミスのない確実な作業を心がけてください。";
+                    }
+                    break;
+                case "health":
+                    text = `健康運に関しては「${hexagram.keywords[2]}」がキーワードとなります。${hexagram.luck.includes("吉") ? "気力・体力ともに充実していますが、過信は禁物です。" : "少し疲れが溜まりやすい時期です。無理をせず、心身のバランスを整えることを最優先にしてください。"}`;
+                    advice = gender === "male" ? "筋力トレーニングやスポーツで汗を流すと吉。" : "ヨガや瞑想、アロマなどでリラックスする時間を持ってください。";
+                    break;
+                case "love":
+                    if (hexagram.luck.includes("吉")) {
+                        text = `恋愛運は華やかです。「${hexagram.name}」が出ており、素晴らしい出会いや関係の進展が期待できます。${gender === "male" ? "自信を持ってアプローチすることで、相手の心を掴めます。" : "あなたの魅力が自然と伝わる時期です。素直な気持ちを表現しましょう。"}`;
+                        advice = "笑顔を絶やさず、人が集まる場所に出かけてみましょう。";
+                    } else {
+                        text = `恋愛面では慎重さが求められます。今は相手との距離感や、自分の気持ちを見つめ直す時期かもしれません。${hexagram.keywords[2]}になりすぎないよう注意が必要です。焦らず時を待てば、必ず良い流れがやってきます。`;
+                        advice = "自分磨きに時間を使いましょう。内面の充実が良縁を引き寄せます。";
+                    }
+                    break;
+                case "future":
+                    text = `あなたの将来には「${hexagram.meaning}」というテーマが関わってきます。現在は${hexagram.luck}の運気の中にあり、${genderTone}で道が開けます。長期的には${hexagram.keywords[0]}していく運命にあります。`;
+                    advice = "直感を信じ、長期的な目標を紙に書き出してみると良いでしょう。";
+                    break;
+            }
+
+            return { text, advice };
+        }
+
+        // --- アプリ制御 ---
+
+        function startDivination() {
+            const birthYearStr = document.getElementById('birth-year').value;
+            const birthMonthStr = document.getElementById('birth-month').value;
+            const birthDayStr = document.getElementById('birth-day').value;
+
+            // 1. 入力チェック
+            if (!birthYearStr || !birthMonthStr || !birthDayStr) {
+                alertPlaceholder("生年月日をすべて入力してください。", "bg-red-800");
+                return;
+            }
+
+            const year = parseInt(birthYearStr);
+            const month = parseInt(birthMonthStr);
+            const day = parseInt(birthDayStr);
+            
+            // 2. 日付の妥当性チェック
+            const date = new Date(year, month - 1, day);
+            
+            // JavaScriptのDateオブジェクトは無効な日付を自動修正するため、入力値と一致するか確認
+            if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+                 alertPlaceholder("無効な日付が入力されました。正しい生年月日を入力してください。", "bg-red-800");
+                 return;
+            }
+            // 年の範囲チェック
+            if (year < 1900 || year > 2030) {
+                 alertPlaceholder("対応しているのは1900年から2030年までです。", "bg-red-800");
+                 return;
+            }
+            
+            // 画面遷移
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-loading').classList.remove('hidden');
+            document.getElementById('screen-loading').classList.add('flex');
+
+            // 占い計算
+            const zodiac = calculateZodiac(year); 
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const category = document.getElementById('fortune-category').value;
+            const hexagram = getRandomHexagram();
+            const content = generateAdvice(hexagram, category, gender);
+
+            // 結果セットアップ
+            document.getElementById('result-eto').textContent = zodiac;
+            document.getElementById('result-gender').textContent = gender === "male" ? "男性" : "女性";
+            document.getElementById('result-hexagram-symbol').textContent = hexagram.symbol;
+            document.getElementById('result-hexagram-name').textContent = hexagram.name;
+            document.getElementById('result-hexagram-meaning').textContent = hexagram.meaning;
+            document.getElementById('result-category-title').textContent = CATEGORY_NAMES[category];
+            document.getElementById('result-text').textContent = content.text;
+            document.getElementById('result-advice').textContent = content.advice;
+
+            // ローディング演出 (2秒)
+            setTimeout(() => {
+                document.getElementById('screen-loading').classList.add('hidden');
+                document.getElementById('screen-loading').classList.remove('flex');
+                document.getElementById('screen-result').classList.remove('hidden');
+                document.getElementById('screen-result').classList.add('flex');
+                window.scrollTo(0, 0);
+            }, 2000);
+        }
+
+        // アラートの代わりにカスタムUIでエラーメッセージを出す関数
+        function alertPlaceholder(message, bgColorClass) {
+            console.warn("ユーザーへの警告: " + message);
+            
+            let errorDiv = document.getElementById('error-message');
+            
+            // 既に存在する場合は更新
+            if (!errorDiv) {
+                errorDiv = document.createElement('div');
+                errorDiv.id = 'error-message';
+                errorDiv.className = `fixed top-0 left-0 right-0 mx-auto w-11/12 p-3 text-white rounded-lg text-sm text-center z-50 fade-in transition-all duration-300`;
+                errorDiv.style.top = '1rem'; /* 画面上部から少し下に配置 */
+                document.body.appendChild(errorDiv); // body直下に追加
+            }
+            
+            // 背景色を更新
+            errorDiv.className = errorDiv.className.replace(/bg-[a-z]+-[0-9]+/g, ''); // 既存の背景色クラスを削除
+            errorDiv.classList.add(bgColorClass);
+            errorDiv.textContent = message;
+            
+            // 3秒後に非表示
+            clearTimeout(window.alertTimeout);
+            window.alertTimeout = setTimeout(() => {
+                // フェードアウト効果
+                errorDiv.style.opacity = '0';
+                setTimeout(() => {
+                    if(errorDiv && errorDiv.parentNode) {
+                        errorDiv.parentNode.removeChild(errorDiv);
+                    }
+                }, 300); // 0.3秒後に削除
+            }, 3000);
+        }
+
+    </script>
+</body>
+</html>
